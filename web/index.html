@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="warm">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>量力 · 个人防过载待办工作台</title>
+  <link rel="icon" type="image/png" href="/cat-icon.png" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M5 5H19Q21 5 21 7V19Q21 21 19 21H5Q3 21 3 19V7Q3 5 5 5ZM3 10H21M8 3V7M16 3V7M8 14H9M12 14H13M8 17H9"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><path d="M17 12A5 5 0 1 1 7 12A5 5 0 1 1 17 12M12 2V4M12 20V22M2 12H4M20 12H22M5 5L6.4 6.4M17.6 17.6L19 19M5 19L6.4 17.6M17.6 6.4L19 5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 14A9.3 9.3 0 1 1 10 3Q8 16 21 14Z"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5V19Q8 17 12 20Q16 17 22 19V5Q16 3 12 6V20"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4Q9 2 13 4T21 4V14Q17 16 13 14T5 14"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M14 2L4 14H11L10 22L20 10H13Z"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M4 17Q0 6 12 5Q17 5 21 2Q22 20 9 20Q6 20 4 17ZM3 22L15 10"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 4H18V8Q18 16 12 16Q6 16 6 8ZM6 6H2Q2 12 7 12M18 6H22Q22 12 17 12M12 16V21M8 21H16"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12L10 17L20 7"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 7L6 9L10 4M4 16L6 18L10 13M13 7H21M13 16H21"/></symbol>
+    <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3 13L6 5H18L21 13V19H3ZM3 13H8L10 16H14L16 13H21"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12H19M12 5V19"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><path d="M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12M12 7V12L15 14"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 16L16 4Q18 2 20 4T20 8L8 20L3 21ZM14 6L18 10"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6H21M9 6V3H15V6M5 6L6 21H18L19 6M10 10V17M14 10V17"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 5L3 11L9 17M3 11H15Q21 11 21 19"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M20 12H4M10 6L4 12L10 18"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22Q4 14 4 10A8 8 0 1 1 20 10Q20 14 12 22ZM15 10A3 3 0 1 1 9 10A3 3 0 1 1 15 10"/></symbol>
+    <symbol id="i-active" viewBox="0 0 24 24"><path d="M2 12H7L10 4L14 20L17 12H22"/></symbol>
+    <symbol id="i-person" viewBox="0 0 24 24"><path d="M16 8A4 4 0 1 1 8 8A4 4 0 1 1 16 8M5 21Q5 15 12 15T19 21"/></symbol>
+    <symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 3V7M5 7H19Q21 7 21 9V18Q21 20 19 20H5Q3 20 3 18V9Q3 7 5 7ZM8 12V15M16 12V15M1 12V15M23 12V15"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7 2H17Q19 2 19 4V20Q19 22 17 22H7Q5 22 5 20V4Q5 2 7 2ZM11 18H13"/></symbol>
+    <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M3 16V12A9 9 0 1 1 21 12V16M3 13H8V20H5Q3 20 3 18ZM21 13H16V20H19Q21 20 21 18Z"/></symbol>
+    <symbol id="i-brain" viewBox="0 0 24 24"><path d="M12 6C12 1 5 2 6 7Q2 8 4 12Q1 16 6 18C6 22 12 23 12 18ZM12 6C12 1 19 2 18 7Q22 8 20 12Q23 16 18 18C18 22 12 23 12 18M6 7L8 9M6 18L8 15M18 7L16 9M18 18L16 15"/></symbol>
+    <symbol id="i-run" viewBox="0 0 24 24"><path d="M18 4A1.6 1.6 0 1 1 14.8 4A1.6 1.6 0 1 1 18 4M5 11L8 7L14 8L18 12H22M14 8L10 14L15 16L14 22M10 14L7 18H2"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M3 8H20L16 4M21 16H4L8 20"/></symbol>
+    <symbol id="i-float" viewBox="0 0 24 24"><path d="M3 7Q3 5 5 5H19Q21 5 21 7V17Q21 19 19 19H5Q3 19 3 17ZM13 11H18V16H13Z"/></symbol>
+  </defs></svg>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-cat" src="/cat-icon.png" width="38" height="38" alt="量力小猫" />
+        <h1>量力</h1>
+        <div class="date"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><span id="todayDateBadge"></span><span id="courseWeekBadge"></span></div>
+      </div>
+      <nav>
+        <span id="syncPill" title="每 2 秒与本机同步"><span id="syncText">正在连接</span></span>
+        <button id="floatWidgetBtn" type="button" title="弹出桌面置顶待办浮窗（关掉主窗口也能一直悬浮）"><svg class="icon" aria-hidden="true"><use href="#i-float"/></svg><span>桌面浮窗</span></button>
+        <button id="themeToggleBtn" title="切换主题"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg>深夜专注</button>
+        <button id="helpBtn" title="人机同步指南"><svg class="icon" aria-hidden="true"><use href="#i-help"/></svg>同步指南</button>
+        <button id="rolloverBtn" class="btn-soft"><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg>收工结账</button>
+      </nav>
+    </header>
+
+    <section class="hero-card" id="heroCard" aria-label="今日精力">
+      <div class="cat-panel">
+        <div id="landscape" aria-hidden="true"></div>
+        <div class="cat-meta"><strong id="catStateBadge"></strong><span id="activeLoadBadge"></span></div>
+        <button class="cat-stage" id="catStage" title="摸摸小猫" aria-label="摸摸小猫">
+          <span id="catSvgWrap"></span>
+          <span id="catParticles" aria-hidden="true"></span>
+          <span id="catFloatFeedback" aria-live="polite"></span>
+        </button>
+        <div id="catBubble"></div>
+      </div>
+      <div class="gauge-panel">
+        <div class="cap-row">
+          <div class="readout">今日可用<strong id="capSummaryText"></strong><span id="capMinutes"></span></div>
+          <div class="cap-controls">
+            <div id="presetBtns" class="segments" role="group" aria-label="全天总精力预算"></div>
+            <div class="stepper">
+              <button id="capMinusBtn" title="总精力减少 30 分钟">−30m</button>
+              <button id="capPlusBtn" title="总精力增加 30 分钟">+30m</button>
+            </div>
+          </div>
+        </div>
+        <div class="formula-row">
+          <div class="formula"><span id="baseBudget"></span> − <span id="classCost"></span>
+            <span id="floorHint" class="hidden">保底 60m</span><span id="capSavedBadge" class="hidden"></span>
+          </div>
+          <button id="openUrgentBtn" class="btn-urgent-outline" title="急事可突破上限并置顶"><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg>急事红牌插队</button>
+        </div>
+        <div class="meter">
+          <div class="meter-head">
+            <div><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg>带宽水位<strong id="plannedRatioText"></strong><span id="plannedPct"></span></div>
+            <span id="fuseStatusPill"></span>
+          </div>
+          <div class="track ticks"><div id="bandwidthFill"></div></div>
+          <div class="meter-sub"><span id="undoneSubText"></span><span id="fuseHintText"></span></div>
+        </div>
+        <div class="meter achievement">
+          <div class="meter-head">
+            <div><svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg>今日成就<strong id="doneSummaryText"></strong></div>
+            <div class="actors"><svg class="icon" aria-hidden="true"><use href="#i-person"/></svg><span id="userDonePill"></span><svg class="icon" aria-hidden="true"><use href="#i-bot"/></svg><span id="aiDonePill"></span></div>
+          </div>
+          <div class="track"><div id="achievementFill"></div></div>
+        </div>
+      </div>
+    </section>
+    <section id="urgentBanner" class="hidden">
+      <strong id="urgentBannerTitle"></strong><span id="urgentBannerSub"></span>
+      <button id="urgentBumpNowBtn" class="btn-urgent-outline">挪走普通任务</button>
+    </section>
+    <section id="coursesPanel" class="panel">
+      <div class="panel-header">
+        <div class="panel-title-wrap"><h2><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>今日课表</h2>
+          <span id="courseUsedPill"></span><span id="courseSavedPill"></span>
+        </div>
+        <div class="modes"><span id="loadLabel">上课耗电</span><div id="loadModes" class="segments" role="group" aria-label="全局上课耗电"></div></div>
+        <div class="courses-actions">
+          <button id="openAddCourseBtn"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>临时加课</button>
+          <button id="openWeekScheduleBtn"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>本周课表</button>
+        </div>
+      </div>
+      <div id="coursesGrid"></div>
+    </section>
+
+    <main class="workbench-grid">
+      <!-- 左侧：今日执行台 -->
+      <section class="panel today-panel">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <h2><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>今日执行台</h2>
+            <span id="todayCountBadge" class="count-badge"></span>
+          </div>
+          <div class="segments" id="todayFilterPills">
+            <button class="pill active" data-filter="all" type="button">全部</button>
+            <button class="pill" data-filter="undone" type="button">未完成</button>
+            <button class="pill" data-filter="done" type="button">已完成</button>
+            <button class="pill" data-filter="ai" type="button"><svg class="icon" aria-hidden="true"><use href="#i-bot"/></svg>AI 完成</button>
+          </div>
+        </div>
+
+        <!-- 快速排进今天表单 -->
+        <form id="quickAddForm" class="quick-add-form">
+          <div class="quick-add-top">
+            <input
+              id="quickTitleInput"
+              class="input-title"
+              type="text"
+              placeholder="今天想完成什么？"
+              maxlength="120"
+              required
+            />
+            <button id="quickSubmitBtn" class="btn btn-primary" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>排进今天</button>
+          </div>
+          <div class="quick-add-controls">
+            <div class="duration-group" id="quickDurationGroup">
+              <span class="mini-label">耗时</span>
+              <button type="button" class="chip" data-min="15">15m</button>
+              <button type="button" class="chip active" data-min="30">30m</button>
+              <button type="button" class="chip" data-min="45">45m</button>
+              <button type="button" class="chip" data-min="60">60m</button>
+              <button type="button" class="chip" data-min="90">90m</button>
+              <input id="quickMinutesInput" class="input-min" type="number" min="5" max="360" step="5" value="30" title="自定义分钟" />
+            </div>
+            <div class="quick-add-right">
+              <select id="quickCategorySelect" class="select-cat" title="分类标签"></select>
+              <label class="urgent-check-label" title="勾选后可突破今日上限亮红灯">
+                <input id="quickUrgentCheck" type="checkbox" />
+                <span>急事</span>
+              </label>
+            </div>
+          </div>
+        </form>
+
+        <ul id="todayTableBody" aria-label="今日任务"></ul>
+        <div id="todayEmptyState" class="empty-state hidden"></div>
+      </section>
+
+      <!-- 右侧：待办蓄水池 -->
+      <aside class="panel backlog-panel">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <h2><svg class="icon" aria-hidden="true"><use href="#i-inbox"/></svg>待办蓄水池</h2>
+            <span id="backlogCountBadge" class="count-badge"></span>
+          </div>
+          <span id="backlogHoursBadge" class="sub-stat"></span>
+        </div>
+
+        <!-- 快速丢进蓄水池 -->
+        <form id="backlogAddForm" class="backlog-add-form">
+          <input id="backlogTitleInput" type="text" placeholder="随手记一条…" maxlength="120" required />
+          <input id="backlogMinInput" type="number" min="5" max="360" step="5" value="30" title="预计耗时(分钟)" />
+          <select id="backlogCatSelect" title="分类"></select>
+          <button class="btn btn-soft" type="submit">存入</button>
+        </form>
+
+        <!-- 分类筛选 -->
+        <div id="backlogCatFilters" class="cat-filter-bar"></div>
+
+        <!-- 蓄水池列表 -->
+        <div id="backlogList" class="backlog-list"></div>
+      </aside>
+    </main>
+
+    <!-- 底部同步动态与近期战绩 -->
+    <footer class="bottom-strip">
+      <div class="strip-card">
+        <h3><svg class="icon" aria-hidden="true"><use href="#i-active"/></svg>同步动态</h3>
+        <ul id="activityLogList" class="activity-list"></ul>
+      </div>
+      <div class="strip-card">
+        <h3><svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg>近期收工战绩</h3>
+        <div id="historyList" class="history-list"></div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 弹窗 1：满载熔断守卫 -->
+  <div id="fuseModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>今日余量不足</h3>
+        <button class="modal-close" aria-label="关闭" data-close="fuseModal" type="button">✕</button>
+      </div>
+      <p id="fuseModalMsg" class="modal-body-text"></p>
+      <div id="fuseSwapSection" class="modal-subbox hidden">
+        <div class="modal-subbox-title">挪回蓄水池，为这项任务腾位</div>
+        <div id="fuseSwapList" class="swap-list"></div>
+      </div>
+      <div class="modal-actions">
+        <button id="fuseToBacklogBtn" class="btn btn-primary" type="button">先放蓄水池</button>
+        <button id="fuseForceUrgentBtn" class="btn btn-urgent-outline" type="button">改为急事插队</button>
+        <button class="btn btn-ghost" data-close="fuseModal" type="button">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗 2：急事插队腾位助手 -->
+  <div id="bumpModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>急事已插队，需要腾位吗？</h3>
+        <button class="modal-close" aria-label="关闭" data-close="bumpModal" type="button">✕</button>
+      </div>
+      <p id="bumpModalMsg" class="modal-body-text"></p>
+      <div id="bumpCandidateList" class="swap-list"></div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" data-close="bumpModal" type="button">先留着，今天我能扛</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗 3：快速录入急事红牌 -->
+  <div id="urgentModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>急事红牌插队通道</h3>
+        <button class="modal-close" aria-label="关闭" data-close="urgentModal" type="button">✕</button>
+      </div>
+      <p class="modal-body-text">用于真正不能拖的突发急事（如临时加急作业、临期汇报、紧急线上故障）。插队后会自动置顶亮红灯。</p>
+      <form id="urgentForm" class="modal-form">
+        <label>
+          <span>急事内容</span>
+          <input id="urgentTitleInput" type="text" placeholder="例：今晚前提交实验报告终稿" required />
+        </label>
+        <div class="modal-form-row">
+          <label>
+            <span>预计耗时（分钟）</span>
+            <input id="urgentMinInput" type="number" min="5" max="360" step="5" value="45" />
+          </label>
+          <label>
+            <span>分类</span>
+            <select id="urgentCatSelect"></select>
+          </label>
+        </div>
+        <label>
+          <span>备注（可选）</span>
+          <input id="urgentNoteInput" type="text" placeholder="例：趁 72h 公测热点窗口" />
+        </label>
+        <div class="modal-actions">
+          <button class="btn btn-urgent" type="submit">立刻红牌插队</button>
+          <button class="btn btn-ghost" data-close="urgentModal" type="button">取消</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 弹窗 4：编辑任务 -->
+  <div id="editModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>编辑任务</h3>
+        <button class="modal-close" aria-label="关闭" data-close="editModal" type="button">✕</button>
+      </div>
+      <form id="editForm" class="modal-form">
+        <input id="editTaskId" type="hidden" />
+        <label>
+          <span>任务名称</span>
+          <input id="editTitleInput" type="text" required />
+        </label>
+        <div class="modal-form-row">
+          <label>
+            <span>预计耗时（分钟）</span>
+            <input id="editMinInput" type="number" min="5" max="600" step="5" required />
+          </label>
+          <label>
+            <span>分类标签</span>
+            <select id="editCatSelect"></select>
+          </label>
+        </div>
+        <label>
+          <span>备注</span>
+          <input id="editNoteInput" type="text" placeholder="补充说明或路径" />
+        </label>
+        <label class="urgent-check-label">
+          <input id="editUrgentCheck" type="checkbox" />
+          <span>标记为急事红牌</span>
+        </label>
+        <div class="modal-actions">
+          <button class="btn btn-primary" type="submit">保存修改</button>
+          <button class="btn btn-ghost" data-close="editModal" type="button">取消</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 弹窗 5：人机同步与快捷入口说明 -->
+  <div id="helpModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <h3>人机双向实时同步指南</h3>
+        <button class="modal-close" aria-label="关闭" data-close="helpModal" type="button">✕</button>
+      </div>
+      <div class="help-content">
+        <div class="help-block">
+          <strong>1. 桌面快捷方式、独立窗口与置顶浮窗</strong>
+          <p>运行 <code>create_shortcut.ps1</code> 后双击桌面 <code>量力</code> 快捷方式即可无黑框以独立窗口打开。点击顶栏 <code>桌面浮窗</code> 可弹出贴在屏幕右上角的置顶待办小窗，点 <code>—</code> 或 <code>✕</code> 会收进右下角系统托盘小猫图标，随时可唤出。</p>
+        </div>
+        <div class="help-block">
+          <strong>2. 你打勾 → AI 秒知（不重复催）</strong>
+          <p>你在清单里勾选完成或调上限，会立即原子写入本地 <code>data/liangli_state.json</code>，任何外部 AI Agent 或脚本都能直接读取当前负载、课表与已完成项。</p>
+        </div>
+        <div class="help-block">
+          <strong>3. AI 干完 → 自动替你打勾</strong>
+          <p>AI 跑完某项任务后执行 CLI 即可直接勾掉并标注「🤖 AI 已完成」，打开的网页 2 秒内自动刷新并播撒花回血：</p>
+          <pre>python -X utf8 tools/liangli_cli.py status
+python -X utf8 tools/liangli_cli.py done "关键词" --actor ai
+python -X utf8 tools/liangli_cli.py add "新急事" --min 30 --urgent --actor ai</pre>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" data-close="helpModal" type="button">知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗 6：临时加一节课 -->
+  <div id="addCourseModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>临时加一节课</h3>
+        <button class="modal-close" aria-label="关闭" data-close="addCourseModal" type="button">✕</button>
+      </div>
+      <form id="addCourseForm" class="modal-form">
+        <label>
+          <span>课程名称</span>
+          <input id="courseTitleInput" type="text" placeholder="例：补课 / 形势与政策讲座" required />
+        </label>
+        <div class="modal-form-row">
+          <label>
+            <span>开始时间</span>
+            <input id="courseStartInput" type="time" required value="14:00" placeholder="14:00" />
+          </label>
+          <label>
+            <span>结束时间</span>
+            <input id="courseEndInput" type="time" required value="15:25" placeholder="15:25" />
+          </label>
+        </div>
+        <div class="modal-form-row">
+          <label>
+            <span>课程时长（分钟）</span>
+            <input id="courseMinInput" type="number" min="15" max="360" step="1" value="85" required />
+          </label>
+          <label>
+            <span>教室 / 地点</span>
+            <input id="courseLocInput" type="text" placeholder="例：教学楼 A-201" />
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-primary" type="submit">加入今日课表</button>
+          <button class="btn btn-ghost" data-close="addCourseModal" type="button">取消</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 弹窗 7：本周完整课表总览 -->
+  <div id="weekScheduleModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <h3 id="weekScheduleTitle">📅 本周完整课表</h3>
+        <button class="modal-close" aria-label="关闭" data-close="weekScheduleModal" type="button">✕</button>
+      </div>
+      <p id="weekNote" class="modal-body-text"></p>
+      <div id="weekScheduleBody" class="week-schedule-body"></div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" data-close="weekScheduleModal" type="button">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast 容器 -->
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+  <script src="/cat.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

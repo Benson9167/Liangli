@@ -1,0 +1,19 @@
+# 本地运行状态与个人待办数据
+data/
+
+# Python 缓存与虚拟环境
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# 临时日志与备份目录
+*.log
+*.tmp
+_backup*/
+tools/_cat_icon_*.png
+
+# 系统杂项
+.DS_Store
+Thumbs.db

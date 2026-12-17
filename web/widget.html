@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="warm">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>量力 · 桌面浮窗</title>
+  <link rel="icon" type="image/png" href="/cat-icon.png" />
+  <link rel="stylesheet" href="/widget.css" />
+</head>
+<body>
+  <!-- 共享渐变供 cat.js 7 态小猫头像使用 -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="ginger" x2=".25" y2="1"><stop stop-color="#ffca79"/><stop offset="1" stop-color="#f49946"/></linearGradient>
+      <symbol id="w-pin" viewBox="0 0 24 24"><path d="M15 4L20 9L17 12V16L14 13L9 18L6 15L11 10L8 7H12Z"/><path d="M6 18L3 21"/></symbol>
+      <symbol id="w-alpha" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4A8 8 0 0 1 12 20Z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="w-expand" viewBox="0 0 24 24"><path d="M14 4H20V10M20 4L12 12M10 6H6Q4 6 4 8V18Q4 20 6 20H16Q18 20 18 18V14"/></symbol>
+      <symbol id="w-min" viewBox="0 0 24 24"><path d="M5 13H19"/></symbol>
+      <symbol id="w-close" viewBox="0 0 24 24"><path d="M6 6L18 18M18 6L6 18"/></symbol>
+      <symbol id="w-plus" viewBox="0 0 24 24"><path d="M12 5V19M5 12H19"/></symbol>
+      <symbol id="w-check" viewBox="0 0 24 24"><path d="M5 12.5L10 17L19 7.5"/></symbol>
+      <symbol id="w-bot" viewBox="0 0 24 24"><path d="M12 4V7M6 7H18Q20 7 20 9V17Q20 19 18 19H6Q4 19 4 17V9Q4 7 6 7ZM9 12V14.5M15 12V14.5"/></symbol>
+      <symbol id="w-chev" viewBox="0 0 24 24"><path d="M8 10L12 14L16 10"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="widget-root" id="widgetRoot">
+    <!-- 顶栏：仅左侧区域为拖动区，右侧按钮区互不干扰 -->
+    <header class="w-topbar">
+      <div class="drag-zone" id="dragZone" title="按住拖动位置">
+        <div class="cat-avatar" id="catMiniAvatar" title="7态小猫随负载实时变脸">
+          <img src="/cat-icon.png" alt="量力小猫" />
+        </div>
+        <div class="brand-text">
+          <div class="brand-line">
+            <span class="brand-title">量力</span>
+            <span class="load-pill ok" id="loadPill">连接中</span>
+          </div>
+          <span class="cat-mood-sub" id="catMoodSub">正在同步本机状态…</span>
+        </div>
+      </div>
+
+      <div class="win-actions">
+        <button id="pinBtn" class="icon-btn active" type="button" title="置顶显示开关">
+          <svg class="ico"><use href="#w-pin"/></svg>
+        </button>
+        <button id="alphaBtn" class="icon-btn" type="button" title="透明度 (100% / 90% / 78%)">
+          <svg class="ico"><use href="#w-alpha"/></svg>
+        </button>
+        <button id="expandBtn" class="icon-btn" type="button" title="打开完整量力工作台">
+          <svg class="ico"><use href="#w-expand"/></svg>
+        </button>
+        <button id="minBtn" class="icon-btn" type="button" title="最小化到右下角托盘">
+          <svg class="ico"><use href="#w-min"/></svg>
+        </button>
+        <button id="quitBtn" class="icon-btn" type="button" title="收进右下角托盘（右键托盘小猫可彻底退出）">
+          <svg class="ico"><use href="#w-close"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 微型带宽能量条 -->
+    <section class="w-meter">
+      <div class="meter-row">
+        <span id="bwText">带宽 0m / 0m</span>
+        <span id="doneText">已完成 0/0</span>
+      </div>
+      <div class="meter-track">
+        <div class="meter-fill ok" id="meterFill"></div>
+      </div>
+    </section>
+
+    <!-- 今日待办列表 -->
+    <main class="w-list" id="taskList"></main>
+
+    <!-- 轻量内联提示 -->
+    <div class="w-toast hidden" id="wToast"></div>
+
+    <!-- 底部快记胶囊栏 -->
+    <footer class="w-footer">
+      <form id="quickForm" class="quick-form">
+        <input id="quickInput" type="text" maxlength="100" placeholder="记一条待办，回车排进今天 (30m)…" autocomplete="off" />
+        <button id="quickBtn" type="submit" title="排进今天 (默认 30m，满载自动进蓄水池)">
+          <svg class="ico"><use href="#w-plus"/></svg>
+        </button>
+      </form>
+    </footer>
+  </div>
+
+  <script src="/cat.js"></script>
+  <script src="/widget.js"></script>
+</body>
+</html>

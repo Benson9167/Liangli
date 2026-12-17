@@ -1,0 +1,4 @@
+# Web 工作台本体（server.py / core.py / cli）零第三方依赖，仅需 Python 3.10+。
+# 以下依赖仅用于 Windows 桌面置顶待办浮窗（float_widget.py）与系统托盘：
+pywebview>=5.0
+pywin32>=306
